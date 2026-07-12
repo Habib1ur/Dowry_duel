@@ -1,0 +1,724 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* ============================================================
+  Dowry Duel – Futuristic Glass Design System
+   ============================================================ */
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES – Light Mode (Default)
+   ============================================================ */
+:root {
+  /* Futuristic Blue/Green Palette */
+  --gold: #19d3c5;
+  --gold-light: #8ef6e6;
+  --gold-dark: #0a7f78;
+  --champagne: #e7fffb;
+  --rose: #41a9ff;
+  --rose-light: #8ac9ff;
+  --rose-dark: #2563eb;
+  --maroon: #0c1c2b;
+  --cream: #f5fbff;
+  --cream-dark: #d6e4f0;
+  --royal-purple: #5b8cff;
+  --royal-purple-light: #7ad6ff;
+
+  /* Background */
+  --bg-primary: #f3fbff;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --bg-glass: rgba(248, 253, 255, 0.7);
+  --bg-overlay: rgba(241, 249, 255, 0.94);
+
+  /* Text */
+  --text-primary: #07111f;
+  --text-secondary: #31465f;
+  --text-muted: #607489;
+  --text-accent: var(--gold-dark);
+
+  /* Borders */
+  --border-color: rgba(25, 211, 197, 0.22);
+  --border-accent: var(--gold);
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(
+    135deg,
+    #19d3c5 0%,
+    #6cf1ff 50%,
+    #3d8bff 100%
+  );
+  --gradient-rose: linear-gradient(
+    135deg,
+    #3d8bff 0%,
+    #7ad6ff 50%,
+    #19d3c5 100%
+  );
+  --gradient-hero: linear-gradient(
+    135deg,
+    #06111f 0%,
+    #08233d 35%,
+    #0a4b5b 65%,
+    #06111f 100%
+  );
+  --gradient-card: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(243, 251, 255, 0.78)
+  );
+  --gradient-bg:
+    radial-gradient(
+      circle at top left,
+      rgba(25, 211, 197, 0.18),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(65, 169, 255, 0.18),
+      transparent 24%
+    ),
+    linear-gradient(160deg, #f5fbff 0%, #edf7ff 48%, #e4f9f5 100%);
+
+  /* Shadows */
+  --shadow-sm: 0 8px 24px rgba(7, 17, 31, 0.07);
+  --shadow-md: 0 14px 32px rgba(7, 17, 31, 0.1);
+  --shadow-lg: 0 24px 60px rgba(7, 17, 31, 0.14);
+  --shadow-gold: 0 0 28px rgba(25, 211, 197, 0.3);
+  --shadow-rose: 0 0 26px rgba(65, 169, 255, 0.22);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Side colors */
+  --bride-color: var(--rose);
+  --bride-bg: rgba(65, 169, 255, 0.08);
+  --groom-color: #19d3c5;
+  --groom-bg: rgba(25, 211, 197, 0.08);
+  --mutual-color: var(--royal-purple);
+  --mutual-bg: rgba(92, 29, 145, 0.07);
+}
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+[data-theme="dark"],
+.dark {
+  --bg-primary: #04111d;
+  --bg-secondary: #081727;
+  --bg-card: rgba(9, 24, 39, 0.84);
+  --bg-glass: rgba(7, 20, 34, 0.72);
+  --bg-overlay: rgba(4, 13, 24, 0.98);
+
+  --text-primary: #e9f5ff;
+  --text-secondary: #b8d2e8;
+  --text-muted: #7a94aa;
+  --text-accent: var(--gold-light);
+
+  --border-color: rgba(25, 211, 197, 0.18);
+
+  --gradient-bg:
+    radial-gradient(
+      circle at top left,
+      rgba(25, 211, 197, 0.14),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(65, 169, 255, 0.16),
+      transparent 22%
+    ),
+    linear-gradient(160deg, #04111d 0%, #071a2c 48%, #03101a 100%);
+  --gradient-card: linear-gradient(
+    135deg,
+    rgba(9, 24, 39, 0.96),
+    rgba(7, 20, 34, 0.9)
+  );
+
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.56);
+  --shadow-gold: 0 0 28px rgba(25, 211, 197, 0.3);
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background: var(--gradient-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  position: relative;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+}
+
+/* ============================================================
+   GLASSMORPHISM UTILITIES
+   ============================================================ */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    var(--shadow-gold),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+/* ============================================================
+   GOLD ACCENT UTILITIES
+   ============================================================ */
+.gold-text {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-border {
+  border: 1px solid rgba(25, 211, 197, 0.55);
+}
+
+.gold-glow {
+  box-shadow: var(--shadow-gold);
+}
+
+.gold-btn {
+  background: var(--gradient-gold);
+  color: #04111d;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 24px rgba(25, 211, 197, 0.25);
+}
+
+.gold-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 30px rgba(25, 211, 197, 0.34);
+}
+
+/* ============================================================
+   WEDDING DECORATIVE PATTERNS
+   ============================================================ */
+.mandala-bg {
+  background-image:
+    radial-gradient(
+      circle at center,
+      rgba(25, 211, 197, 0.16) 0 2px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at center,
+      rgba(65, 169, 255, 0.16) 0 1px,
+      transparent 1px
+    );
+  background-size:
+    72px 72px,
+    36px 36px;
+}
+
+.floral-divider {
+  position: relative;
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.floral-divider::before {
+  content: "✦ ✧ ✦";
+  color: var(--gold);
+  font-size: 1.2rem;
+  letter-spacing: 0.5rem;
+}
+
+/* ============================================================
+   ANIMATED PETALS & CONFETTI
+   ============================================================ */
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float-ring {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(10deg);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10px) rotateZ(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotateZ(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-gold {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 169, 81, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(200, 169, 81, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2);
+  }
+  75% {
+    transform: scale(0.9);
+  }
+}
+
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  animation: petal-fall linear infinite;
+}
+
+.float-ring {
+  animation: float-ring 3s ease-in-out infinite;
+}
+
+.sparkle-item {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.heart-beat {
+  animation: heart-beat 1.5s ease-in-out infinite;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--gold-dark) 25%,
+    var(--gold-light) 50%,
+    var(--gold-dark) 75%
+  );
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   SIDE PANELS
+   ============================================================ */
+.bride-panel {
+  border-top: 3px solid var(--bride-color);
+}
+
+.groom-panel {
+  border-top: 3px solid var(--groom-color);
+}
+
+.mutual-panel {
+  border-top: 3px solid var(--mutual-color);
+}
+
+/* ============================================================
+   STATUS BADGES
+   ============================================================ */
+.badge-proposed {
+  background: rgba(107, 114, 128, 0.2);
+  color: #6b7280;
+}
+.badge-accepted {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+.badge-rejected {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+.badge-negotiating {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+.badge-replaced {
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+.badge-gifted {
+  background: rgba(139, 92, 246, 0.2);
+  color: #8b5cf6;
+}
+.badge-removed {
+  background: rgba(156, 163, 175, 0.2);
+  color: #9ca3af;
+}
+
+/* Priority badges */
+.badge-low {
+  background: rgba(107, 114, 128, 0.2);
+  color: #6b7280;
+}
+.badge-medium {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+}
+.badge-high {
+  background: rgba(249, 115, 22, 0.15);
+  color: #ea580c;
+}
+.badge-essential {
+  background: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+}
+.badge-ridiculous {
+  background: rgba(139, 92, 246, 0.15);
+  color: #7c3aed;
+}
+.badge-marriage-depends-on-it {
+  background: rgba(236, 72, 153, 0.2);
+  color: #db2777;
+}
+
+/* ============================================================
+   SCORE METERS
+   ============================================================ */
+.score-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(25, 211, 197, 0.14);
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+
+/* ============================================================
+   SCROLLBAR STYLING
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(25, 211, 197, 0.42);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(65, 169, 255, 0.72);
+}
+
+/* ============================================================
+   FORM STYLES
+   ============================================================ */
+.wedding-input {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  width: 100%;
+  font-family: "Inter", sans-serif;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.wedding-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(25, 211, 197, 0.15);
+}
+
+.wedding-select {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .print-page {
+    page-break-after: always;
+  }
+
+  .glass-card {
+    backdrop-filter: none !important;
+    background: white !important;
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}
+
+/* ============================================================
+   LOADING SKELETON
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(25, 211, 197, 0.1) 25%,
+    rgba(65, 169, 255, 0.18) 50%,
+    rgba(25, 211, 197, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ============================================================
+   TOAST NOTIFICATIONS
+   ============================================================ */
+.toast-wedding {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero-gradient {
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(25, 211, 197, 0.22),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at 80% 15%,
+      rgba(65, 169, 255, 0.22),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(91, 140, 255, 0.18),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #04111d 0%, #081727 50%, #04111d 100%);
+}
+
+.hero-text-gradient {
+  background: linear-gradient(
+    135deg,
+    #19d3c5 0%,
+    #8ef6e6 40%,
+    #6cf1ff 70%,
+    #3d8bff 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   COMPATIBILITY METER
+   ============================================================ */
+.compatibility-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   DRAG AND DROP
+   ============================================================ */
+.drag-item {
+  cursor: grab;
+  transition: opacity 0.2s ease;
+}
+
+.drag-item:active {
+  cursor: grabbing;
+}
+
+.drag-overlay {
+  opacity: 0.5;
+}
+
+/* ============================================================
+   ZERO DOWRY MODE
+   ============================================================ */
+.zero-dowry-mode {
+  --bride-color: #10b981;
+  --groom-color: #10b981;
+}
+
+.zero-dowry-card {
+  background: linear-gradient(
+    135deg,
+    rgba(25, 211, 197, 0.12),
+    rgba(65, 169, 255, 0.12)
+  );
+  border: 1px solid rgba(25, 211, 197, 0.28);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none;
+  }
+  .glass-card {
+    border-radius: var(--radius-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
